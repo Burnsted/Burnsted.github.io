@@ -7,8 +7,8 @@
       audio: "audio/intro.mp3",
       text:
         "Welcome. This page is about Rosie — a companion you talk to out loud. " +
-        "You can pause anytime and come back later. " +
-        "Use the buttons above to play, pause, go back fifteen seconds, or start over. " +
+        "You can stop anytime and come back later. " +
+        "Use the buttons above to play, stop, go back fifteen seconds, or start over. " +
         "Or tap Listen on any section to hear just that part. " +
         "This page explains what Rosie is, who helps behind her, how your privacy is handled, what you need, and how to begin."
     },
@@ -43,7 +43,7 @@
       id: "privacy",
       audio: "audio/privacy.mp3",
       text:
-        "Your privacy. Rosie never asks for passwords, PINs, or full account numbers. " +
+        "Your privacy. Rosie never asks for passwords, PINs, codes, or full account, card, Social Security, or Medicare numbers. " +
         "She never moves money. " +
         "And she always reads back what she plans to do, then waits for your yes, before sending or scheduling anything."
     },
@@ -51,18 +51,17 @@
       id: "need",
       audio: "audio/need.mp3",
       text:
-        "What you need. You need a paid plan that includes Grok Bot. " +
-        "The Premium plan is thirty dollars a month and includes Grok Bot. Higher plans include it too. " +
-        "You also need the Grok Bot app. It runs on iPhone, iPad, Android phones, Mac, Windows, and Linux computers. " +
+        "What you need. Rosie runs in the Grok Bot app and uses the owner’s Grok Bot plan. " +
+        "You need the Grok Bot app. It runs on iPhone, iPad, Android phones, Mac, Windows, and Linux computers. " +
         "On a phone or tablet, get it from the App Store or Google Play. On a computer, download it from x dot A I slash bot."
     },
     {
       id: "start",
       audio: "audio/start.mp3",
       text:
-        "Getting started. One. Choose the Premium plan — or another plan that includes Grok Bot. " +
+        "Getting started. One. Make sure you have a Grok Bot plan that can run Rosie. " +
         "Two. Download the Grok Bot app and sign in. " +
-        "Three. Open the Rosie link your friend shares. Use the button below when it is ready. " +
+        "Three. Open the Rosie link. Use the button below when you are ready. " +
         "Four. Add Rosie as a new bot. " +
         "Five. Tap the voice button and say hello. " +
         "Six. Rosie asks a few easy questions, one at a time, to get to know you. You can skip any, or stop anytime."
@@ -76,7 +75,7 @@
   ];
 
   var playBtn = document.getElementById("btn-play");
-  var pauseBtn = document.getElementById("btn-pause");
+  var stopBtn = document.getElementById("btn-stop");
   var backBtn = document.getElementById("btn-back");
   var restartBtn = document.getElementById("btn-restart");
   var statusEl = document.getElementById("status");
@@ -104,13 +103,13 @@
 
   function setPlayingUi(isPlaying) {
     playing = isPlaying;
-    pauseBtn.disabled = !isPlaying;
+    stopBtn.disabled = !isPlaying;
     playBtn.disabled = isPlaying;
     playBtn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
     if (isPlaying) {
       playBtn.textContent = "Playing…";
     } else if (mode !== "idle" || currentIndex > 0 || speechPausedAt > 0) {
-      playBtn.textContent = "Resume";
+      playBtn.textContent = "Listen again";
     } else {
       playBtn.textContent = "Listen";
     }
@@ -302,7 +301,7 @@
     window.speechSynthesis.speak(speechUtterance);
   }
 
-  function pauseAll() {
+  function stopAll() {
     if (!playing) return;
     if (mode === "mp3") {
       var a = audioEls[currentIndex];
@@ -312,7 +311,7 @@
       stopSpeech();
     }
     setPlayingUi(false);
-    setStatus("Paused. Tap Resume when you are ready.");
+    setStatus("Stopped. Tap Listen again when you are ready.");
     clearTick();
     updateProgress();
   }
@@ -477,7 +476,7 @@
   }
 
   playBtn.addEventListener("click", resumeOrStart);
-  pauseBtn.addEventListener("click", pauseAll);
+  stopBtn.addEventListener("click", stopAll);
   backBtn.addEventListener("click", backFifteen);
   restartBtn.addEventListener("click", restart);
 

@@ -15,11 +15,11 @@
     <header class="player-bar" id="top">
       <p class="kicker">A voice companion</p>
       <h1 class="brand">Meet Rosie</h1>
-      <p class="lede">Listen at your own pace. You can pause anytime and come back later.</p>
+      <p class="lede">Listen at your own pace. You can stop anytime and come back later.</p>
 
       <div class="controls" role="group" aria-label="Audio controls">
         <button type="button" class="btn btn-primary" id="btn-play" aria-pressed="false">Listen</button>
-        <button type="button" class="btn btn-secondary" id="btn-pause" disabled>Pause</button>
+        <button type="button" class="btn btn-secondary" id="btn-stop" disabled>Stop</button>
         <button type="button" class="btn btn-secondary" id="btn-back">Back 15 seconds</button>
         <button type="button" class="btn btn-secondary" id="btn-restart">Start over</button>
       </div>
@@ -32,7 +32,7 @@
         <p class="kicker">Start here</p>
         <h2>A calm walk-through</h2>
         <p>This page explains what Rosie is, who helps behind her, how your privacy is handled, what you need, and how to begin.</p>
-        <p>Use the big buttons above to play, pause, go back fifteen seconds, or start over. Or tap Listen on any section below to hear just that part.</p>
+        <p>Use the big buttons above to play, stop, go back fifteen seconds, or start over. Or tap Listen on any section below to hear just that part.</p>
         <button type="button" class="btn btn-listen" data-play-section="intro">Listen to this section</button>
       </section>
 
@@ -64,7 +64,7 @@
       <section class="panel" id="privacy" data-section="privacy">
         <p class="kicker">Section 3</p>
         <h2>Your privacy</h2>
-        <p>Rosie never asks for passwords, PINs, or full account numbers.</p>
+        <p>Rosie never asks for passwords, PINs, codes, or full account, card, Social Security, or Medicare numbers.</p>
         <p>She never moves money.</p>
         <p>And she always reads back what she plans to do, then waits for your yes, before sending or scheduling anything.</p>
         <button type="button" class="btn btn-listen" data-play-section="privacy">Listen to this section</button>
@@ -73,8 +73,8 @@
       <section class="panel" id="need" data-section="need">
         <p class="kicker">Section 4</p>
         <h2>What you need</h2>
-        <p>You need a paid plan that includes Grok Bot. The Premium plan is $30 a month and includes Grok Bot. Higher plans include it too.</p>
-        <p>You also need the Grok Bot app. It runs on iPhone, iPad, Android phones, Mac, Windows, and Linux computers.</p>
+        <p>Rosie runs in the Grok Bot app and uses the owner’s Grok Bot plan.</p>
+        <p>You need the Grok Bot app. It runs on iPhone, iPad, Android phones, Mac, Windows, and Linux computers.</p>
         <p>On a phone or tablet, get it from the App Store or Google Play. On a computer, download it from x.ai/bot.</p>
         <button type="button" class="btn btn-listen" data-play-section="need">Listen to this section</button>
       </section>
@@ -83,9 +83,9 @@
         <p class="kicker">Section 5</p>
         <h2>Getting started</h2>
         <ol class="steps">
-          <li><span class="num" aria-hidden="true">1</span><span>Choose the Premium plan — or another plan that includes Grok Bot.</span></li>
+          <li><span class="num" aria-hidden="true">1</span><span>Make sure you have a Grok Bot plan that can run Rosie.</span></li>
           <li><span class="num" aria-hidden="true">2</span><span>Download the Grok Bot app and sign in.</span></li>
-          <li><span class="num" aria-hidden="true">3</span><span>Open the Rosie link your friend shares. Use the button below when it is ready.</span></li>
+          <li><span class="num" aria-hidden="true">3</span><span>Open the Rosie link. Use the button below when you are ready.</span></li>
           <li><span class="num" aria-hidden="true">4</span><span>Add Rosie as a new bot.</span></li>
           <li><span class="num" aria-hidden="true">5</span><span>Tap the voice button and say hello.</span></li>
           <li><span class="num" aria-hidden="true">6</span><span>Rosie asks a few easy questions, one at a time, to get to know you. You can skip any, or stop anytime.</span></li>
@@ -113,7 +113,12 @@
       </section>
     </main>
 
-    <p class="footer-note">No trackers. Works on your phone. Pause anytime.</p>
+    <aside class="safety-note" aria-label="Safety">
+      <p>Rosie will never ask for passwords, PINs, codes, or full account, card, Social Security or Medicare numbers, and never moves money. In an emergency, call 911.</p>
+      <p>Rosie runs in the Grok Bot app and uses the owner’s Grok Bot plan.</p>
+    </aside>
+
+    <p class="footer-note">No trackers. Works on your phone. Stop anytime.</p>
   </div>
 
   <script src="./config.js"></script>

@@ -1,0 +1,76 @@
+(function(){
+  var screens=[].slice.call(document.querySelectorAll('.screen'));
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  function show(name,noScrollTop){
+    var found=false;
+    screens.forEach(function(s){var on=s.dataset.screen===name; s.classList.toggle('on',on); if(on){found=true; if(!noScrollTop) s.scrollTop=0;}});
+    if(!found){show('home');return;}
+    links.forEach(function(a){a.classList.toggle('on',a.dataset.go===name);});
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-go]'); if(!a) return;
+    e.preventDefault(); var n=a.dataset.go; show(n); if(history.replaceState) history.replaceState(null,'','#'+n);
+  });
+  window.addEventListener('hashchange',function(){show((location.hash||'#home').slice(1));});
+  show((location.hash||'#home').slice(1),true);
+  // Sample kids (from the November Cat Tracks kit progress-card data). All sample.
+  var KIDS=[
+    {id:'maya',name:'Maya R.',sport:'Ski',level:'Level 2 · Easy Way',badge:'badges/level-2-easy-way.png',pct:14,ms:'1 of 7 milestones',lessons:4,days:3,
+     badges:[['badges/level-1-beginners-luck.png','Beginner’s Luck'],['badges/level-2-easy-way.png','Easy Way'],['badges/first-tracks.png','First Tracks']],
+     group:[['Coach Cameron','Instructor'],['Maya R.','Ski'],['Leo P.','Ride'],['Ava K.','Ski']],
+     today:'Wedge turns · first chairlift',next:'Level 3 Turkey Trot: wedge christie, linked turns',note:'Calm wedge stops on Beginner’s Luck.',unlock:'Easy Way'},
+    {id:'leo',name:'Leo P.',sport:'Ride',level:'Level 4 · Rock Island Run',badge:'badges/level-4-rock-island-run.png',pct:43,ms:'3 of 7 milestones',lessons:9,days:7,
+     badges:[['badges/level-3-turkey-trot.png','Turkey Trot'],['badges/level-4-rock-island-run.png','Rock Island Run'],['badges/bonus-turkey-trot-park.png','Turkey Trot Park']],
+     group:[['Coach Cameron','Instructor'],['Leo P.','Ride'],['Noah T.','Ski']],
+     today:'Carving · confident blue',next:'Level 5 Omigosh: confident on black',note:'Solid falling leaf and lift load.',unlock:'Rock Island Run'},
+    {id:'ava',name:'Ava K.',sport:'Ski',level:'Level 1 · Beginner’s Luck',badge:'badges/level-1-beginners-luck.png',pct:0,ms:'0 of 7 milestones',lessons:1,days:1,
+     badges:[],
+     group:[['Coach Cameron','Instructor'],['Ava K.','Ski'],['Maya R.','Ski']],
+     today:'Wedge stop · balance in wedge',next:'Level 2 Easy Way: wedge turns, first chairlift',note:'Great first day on the conveyor.',unlock:null}
+  ];
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function renderKids(sel){
+    document.getElementById('kids').innerHTML=KIDS.map(function(k){
+      return '<button type="button" class="kid'+(k.id===sel?' on':'')+'" data-kid="'+k.id+'"><img src="'+k.badge+'" alt=""><span><span class="kn">'+esc(k.name)+'</span><span class="kd" style="display:block">'+k.level+' · '+k.sport+'</span></span><span class="kc">›</span></button>';
+    }).join('');
+  }
+  function drawQR(){
+    var qr=qrcode(0,'M'); qr.addData('https://cataloochee.com'); qr.make();
+    document.getElementById('qr').innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true});
+    var svg=document.querySelector('#qr svg'); if(svg){svg.setAttribute('shape-rendering','crispEdges'); svg.setAttribute('role','img'); svg.setAttribute('aria-label','QR code linking to cataloochee.com (sample)'); [].forEach.call(svg.querySelectorAll('rect'),function(r){ if(r.getAttribute('fill')==='#000000') r.setAttribute('fill','#10271d'); });}
+  }
+  function renderCard(id){
+    var k=KIDS.filter(function(x){return x.id===id;})[0]||KIDS[0];
+    var badges=k.badges.length? '<div class="cbadges">'+k.badges.map(function(b){return '<div><img src="'+b[0]+'" alt="">'+b[1]+'</div>';}).join('')+'</div>'
+      : '<div class="cbadges"><div style="text-align:left;font-size:17px;padding:4px 0">No badges yet. First one: Beginner’s Luck.</div></div>';
+    var grp=k.group.map(function(g,i){return '<div class="g"'+(i===k.group.length-1?' style="border-bottom:0"':'')+'>'+esc(g[0])+'<span>'+g[1]+'</span></div>';}).join('');
+    document.getElementById('card-slot').innerHTML=
+      '<div class="card"><div class="lvbar"><b>'+k.level+'</b><b style="color:var(--gold)">'+k.sport+'</b></div>'+
+      '<div class="body"><div><h3>'+esc(k.name)+'</h3><div class="sub">Achievement path '+k.pct+'%<br>'+k.ms+'</div><div class="bar"><i style="width:'+Math.max(k.pct,2)+'%"></i></div></div>'+
+      '<div><div class="qr" id="qr"></div><div class="qrcap">Scan · sample link</div></div></div>'+
+      '<div class="cstats"><div><b>'+k.lessons+'</b><span>Lessons</span></div><div style="padding-left:14px"><b>'+k.days+'</b><span>Days on snow</span></div></div>'+
+      badges+
+      '<div class="group"><div class="eyebrow">Lesson group</div>'+grp+'</div>'+
+      '<div class="recap"><div class="rh"><b>After-lesson recap</b><span>Sample</span></div>'+
+      '<div class="rr"><div class="rk">Skills worked on today</div><div class="rv">'+k.today+'</div></div>'+
+      '<div class="rr"><div class="rk">Practice next</div><div class="rv">'+k.next+'</div></div>'+
+      '<div class="rr"><div class="rk">Coach note · Coach Cameron</div><div class="rv">“'+k.note+'”</div></div>'+
+      (k.unlock?'<div class="unlock">New level unlocked: '+k.unlock+'</div>':'')+
+      '</div></div>';
+    drawQR();
+  }
+  var current='maya';
+  renderKids(current); renderCard(current);
+  document.getElementById('kids').addEventListener('click',function(e){
+    var b=e.target.closest('[data-kid]'); if(!b) return;
+    current=b.dataset.kid; renderKids(current); renderCard(current);
+    var s=document.querySelector('#lessons'), c=document.getElementById('card');
+    s.scrollTop=c.offsetTop-8;
+  });
+  document.getElementById('consent-card').addEventListener('click',function(e){
+    var b=e.target.closest('[data-consent]'); if(!b) return;
+    [].forEach.call(document.querySelectorAll('[data-consent]'),function(x){x.classList.toggle('picked',x===b);});
+    var r=document.getElementById('consent-result'); r.hidden=false;
+    r.textContent=b.dataset.consent==='yes'?'Sample answer: Yes. Clips can go to your private family gallery.':'Sample answer: No. No clips will be filmed.';
+  });
+})();

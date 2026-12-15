@@ -73,4 +73,11 @@
     var r=document.getElementById('consent-result'); r.hidden=false;
     r.textContent=b.dataset.consent==='yes'?'Sample answer: Yes. Clips can go to your private family gallery.':'Sample answer: No. No clips will be filmed.';
   });
+
+  (function(){
+    var el=document.getElementById('passqr'); if(!el) return;
+    var qr=qrcode(0,'M'); qr.addData('SAMPLE CAT PASS - NOT A REAL PASS'); qr.make();
+    el.innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true});
+    var svg=el.querySelector('svg'); if(svg){svg.setAttribute('shape-rendering','crispEdges'); [].forEach.call(svg.querySelectorAll('rect'),function(r){ if(r.getAttribute('fill')==='#000000') r.setAttribute('fill','#0c2340'); });}
+  })();
 })();

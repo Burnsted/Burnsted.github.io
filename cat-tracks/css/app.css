@@ -192,3 +192,61 @@ a{color:inherit;text-decoration:none}
 .cres{margin-top:10px;font-size:17px;font-weight:700;border-top:1px solid rgba(16,39,29,.25);padding-top:8px}
 .privnote{margin:0 20px 10px;border:2px solid var(--gold);background:rgba(227,176,75,.1);padding:9px 12px;font-size:17px;line-height:1.22}
 .privnote b{color:var(--gold)}
+
+/* ===== Icy Sunrise Coral (Ted pick B, Dec 14) + center Park button ===== */
+:root{--paper:#e3eef7;--forest:#0c2340;--tile:#f8fbfe;--tile2:#d3e3f0;--ink:#0c2340;--muted:#3a5270;--line:rgba(12,35,64,.22);--amber:#0c2340;--amber2:#cf4a33;--gold:#c2402a;--navy:#0c2340;--coral:#c2402a}
+html,body{background:#dfe5ea}
+.app{background:#e3eef7}
+.hero:after,.park-hd:after{background:linear-gradient(180deg,rgba(8,20,34,.72) 0%,rgba(8,20,34,.08) 30%,rgba(8,20,34,0) 46%,rgba(8,20,34,.62) 62%,rgba(8,20,34,.86) 100%)}
+.hero .t,.park-hd .t,.ls-hd .t{color:#fff}
+.hero .t .eyebrow,.park-hd .t .eyebrow,.ls-hd .t .eyebrow{color:#eef4f8!important}
+.wm{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.back{text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.logo-plate{background:#fff;border:1px solid rgba(13,39,64,.15)}
+.pt span{color:#fff}
+.btn{background:#0c2340;color:#fff}
+.btn.sec{background:transparent;color:#0c2340;border-color:#0c2340}
+.btn.amber{background:#0c2340;color:#fff}
+.tag.real{border-color:#0a5f3f;color:#0a5f3f}
+.ltag,.ctag,.clip .ph .tag{background:#0c2340;color:#fff}
+.clip .ph .play{background:rgba(8,20,34,.85);border-color:#fff}
+.clip .ph .play:after{border-left-color:#fff}
+.lv img,.bonus img,.kid img{background:#fff;border:1px solid rgba(12,35,64,.22)}
+.warn,.privnote{background:rgba(194,64,42,.08)}
+.step .k,.num{background:#cf4a33;color:#fff}
+.kid.on{background:rgba(194,64,42,.08);box-shadow:inset 4px 0 0 #cf4a33}
+.card .lvbar{background:#0c2340;color:#fff}
+.card .lvbar b[style]{color:#fff!important}
+.consent{background:#fff;border:1px solid rgba(12,35,64,.22)}
+.ls-hd .t div[style]{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.7)}.ls-hd{background:#0c2340;border-bottom-color:#cf4a33}
+
+
+/* nav + center Park button (sits inside the bar, full height, accent block) */
+.nav{overflow:visible;border-top:2px solid #cf4a33}
+.nav a{color:#c5d4e4}
+.nav a.on{color:#fff;box-shadow:inset 0 4px 0 #cf4a33;background:rgba(255,255,255,.08)}
+.nav a.parkbtn{color:#fff;background:#cf4a33;box-shadow:none;gap:2px;justify-content:center;border-left:3px solid #e3eef7;border-right:3px solid #e3eef7}
+.nav a.parkbtn svg{width:24px;height:24px;stroke:#fff;stroke-width:2.2}
+.nav a.parkbtn b{font-family:Oswald,sans-serif;font-size:19px;letter-spacing:.06em;text-transform:uppercase;line-height:1;color:#fff;font-weight:700}
+.nav a.parkbtn .pst{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff;line-height:1}
+.nav a.parkbtn.on{box-shadow:inset 0 0 0 3px #fff}
+/* park feature tile on Home */
+.parkfeat{display:grid;grid-template-columns:118px 1fr;margin:12px 20px 0;border:1px solid rgba(12,35,64,.22);border-left:6px solid #cf4a33;background:#f8fbfe;color:#0c2340}
+.parkfeat .pp{background-size:cover;background-position:70% 40%;min-height:118px}
+.parkfeat .pt2{padding:10px 12px 11px}
+.parkfeat .eyebrow{color:#c2402a;font-size:13px}
+.parkfeat .pn{font-family:Oswald,sans-serif;font-weight:700;font-size:27px;text-transform:uppercase;line-height:1;margin-top:3px}
+.parkfeat .ps{font-size:17px;font-weight:700;margin-top:5px}
+.parkfeat .ps i{display:inline-block;width:10px;height:10px;background:var(--coral);margin-right:7px}
+.parkfeat .pd{font-size:15.5px;color:#3a5270;margin-top:2px;line-height:1.2}
+.parkfeat .pgo{display:inline-block;margin-top:7px;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#c2402a}
+
+/* lone Trail map button spans full width */
+.btns:has(> :only-child){grid-template-columns:1fr}
+
+/* clearer icy blue (Ted: white felt boring) */
+:root{--paper:#d3e7f6;--tile:#e8f3fc;--tile2:#c6def1;--line:rgba(12,35,64,.26)}
+.app{background:linear-gradient(180deg,#d9ebf8 0%,#cfe5f5 45%,#c4dff3 100%)}
+.nav a.parkbtn{border-left-color:#cfe5f5;border-right-color:#cfe5f5}
+.tile,.cam,.pc,.stats6,.facts,.linkrow,.meta,.kids,.clip,.bonus>div{border-color:rgba(12,35,64,.22)}
+.cond,.stats6,.facts,.cam,.pc,.meta,.kids{box-shadow:inset 0 3px 0 rgba(64,140,200,.28)}

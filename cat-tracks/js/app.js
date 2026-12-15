@@ -5,7 +5,7 @@
     var found=false;
     screens.forEach(function(s){var on=s.dataset.screen===name; s.classList.toggle('on',on); if(on){found=true; if(!noScrollTop) s.scrollTop=0;}});
     if(!found){show('home');return;}
-    links.forEach(function(a){a.classList.toggle('on',a.dataset.go===name);});
+    var tab=({park:'mountain',catpass:'home'})[name]||name; links.forEach(function(a){a.classList.toggle('on',a.dataset.go===tab);});
   }
   document.addEventListener('click',function(e){
     var a=e.target.closest('[data-go]'); if(!a) return;
@@ -71,7 +71,36 @@
     var b=e.target.closest('[data-consent]'); if(!b) return;
     [].forEach.call(document.querySelectorAll('[data-consent]'),function(x){x.classList.toggle('picked',x===b);});
     var r=document.getElementById('consent-result'); r.hidden=false;
-    r.textContent=b.dataset.consent==='yes'?'Sample answer: Yes. Clips can go to your private family gallery.':'Sample answer: No. No clips will be filmed.';
+    var yes=b.dataset.consent==='yes';
+    r.textContent=yes?'Sample answer: Yes. Photos and video go to your private family gallery.':'Sample answer: Opted out. No photos or video will be shared.';
+    document.getElementById('gal').classList.toggle('optout',!yes);
+  });
+  // lesson check-in (mock)
+  var ck=document.getElementById('ck-btn');
+  if(ck) ck.addEventListener('click',function(){
+    var done=ck.classList.toggle('done');
+    ck.textContent=done?'Checked in (sample) · tap to undo':'Check in for the lesson';
+    document.getElementById('ck-state').textContent=done?'Checked in · Sample':'Not checked in';
+  });
+  // badge moment
+  var mo=document.getElementById('moment');
+  function moment(on){ mo.hidden=!on; }
+  document.getElementById('mom-open').addEventListener('click',function(){moment(true);});
+  document.getElementById('mom-close').addEventListener('click',function(){moment(false);});
+  document.getElementById('mom-recap').addEventListener('click',function(){
+    moment(false); var s=document.querySelector('#lessons'), c=document.getElementById('card'); s.scrollTop=c.offsetTop-8;
+  });
+  document.addEventListener('click',function(e){ if(e.target.closest('.nav a')) moment(false); });
+  // rentals form (mock)
+  var rf=document.getElementById('rform');
+  function rfSum(){
+    var v=function(k){var b=rf.querySelector('[data-seg="'+k+'"] .on');return b?b.dataset.v:'';};
+    document.getElementById('rf-sum').innerHTML='<b>Your pick (mock):</b> '+v('gear')+' · '+v('who')+' · '+v('level');
+  }
+  rf.addEventListener('click',function(e){
+    var b=e.target.closest('.seg button'); if(!b) return;
+    [].forEach.call(b.parentNode.children,function(x){x.classList.toggle('on',x===b);});
+    rfSum();
   });
 
   (function(){

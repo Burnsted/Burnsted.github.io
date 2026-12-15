@@ -5,7 +5,7 @@
     var found=false;
     screens.forEach(function(s){var on=s.dataset.screen===name; s.classList.toggle('on',on); if(on){found=true; if(!noScrollTop) s.scrollTop=0;}});
     if(!found){show('home');return;}
-    var tab=({park:'mountain',catpass:'home','park-tt':'mountain','park-rr':'mountain',parkbadges:'mountain',smartstyle:'mountain'})[name]||name; links.forEach(function(a){a.classList.toggle('on',a.dataset.go===tab);});
+    var tab=({park:'mountain',catpass:'home','park-tt':'mountain','park-rr':'mountain',parkbadges:'mountain',smartstyle:'mountain',passport:'mountain',nextvisit:'home',keepsake:'home'})[name]||name; links.forEach(function(a){a.classList.toggle('on',a.dataset.go===tab);});
   }
   document.addEventListener('click',function(e){
     var a=e.target.closest('[data-go]'); if(!a) return;
@@ -150,5 +150,46 @@
       if(ok){passed=true; nx.disabled=false;}});
     document.addEventListener('click',function(e){var a=e.target.closest('[data-go="smartstyle"]'); if(a){cur=1; passed=false; steps.forEach(function(s){s.hidden=(+s.dataset.step!==1);}); [].forEach.call($('ss-o').children,function(x){x.classList.remove('right','wrong');}); $('ss-f').hidden=true; bk.disabled=true; nx.hidden=false; nx.disabled=false; document.querySelector('.ss-nav').style.display='grid';}});
     ssStatus();
+  })();
+
+  // ---- ideas pass
+  (function(){
+    var $=function(id){return document.getElementById(id);};
+    // countdown to sample next visit
+    var d=Math.max(0,Math.ceil((new Date(2027,0,23)-new Date())/86400000));
+    [].forEach.call(document.querySelectorAll('.nv-days'),function(e){e.textContent='in '+d+' days';});
+    [].forEach.call(document.querySelectorAll('.nv-days2'),function(e){e.textContent=d;});
+    // generic pick lists
+    document.addEventListener('click',function(e){
+      var b=e.target.closest('.pick .ao'); if(b){var p=b.parentNode;[].forEach.call(p.children,function(x){x.classList.toggle('on',x===b);});
+        var s=$(p.dataset.sum); if(s) s.innerHTML='<b>Your pick (mock):</b> '+b.dataset.label;}
+      var t=e.target.closest('[data-toggle]'); if(t){ if(!t.dataset.off) t.dataset.off=t.textContent; var on=t.classList.toggle('done'); t.textContent=on?t.dataset.toggle:t.dataset.off; }
+      var g=e.target.closest('.seg.st button'); if(g){[].forEach.call(g.parentNode.children,function(x){x.classList.toggle('on',x===g);});}
+    });
+    // passport
+    var ppl=$('ppl');
+    function ppCount(){var n=ppl.querySelectorAll('.pp.on').length, tot=ppl.querySelectorAll('.pp').length;
+      $('pp-count').textContent=n+' of '+tot+' trails'; $('pp-bar').style.width=Math.round(n/tot*100)+'%';
+      var t=n+' of '+tot+' trails stamped · Sample'; $('pp-row-d').textContent=t; $('pp-row-d2').textContent=t;}
+    ppl.addEventListener('click',function(e){var b=e.target.closest('.pp'); if(!b) return; var on=b.classList.toggle('on'); b.querySelector('b').textContent=on?'Stamped':'Tap to stamp'; ppCount();});
+    ppCount();
+    // share with family
+    $('share-open').addEventListener('click',function(){$('share-sheet').hidden=false; $('share-res').hidden=true;});
+    $('share-cancel').addEventListener('click',function(){$('share-sheet').hidden=true;});
+    $('share-confirm').addEventListener('click',function(){$('share-sheet').hidden=true; var r=$('share-res'); r.hidden=false; r.innerHTML='<b>Sample:</b> shared with Grandma. Nothing was really sent.';});
+    // family QR
+    var fq=$('famqr-code'); if(fq){var q=qrcode(0,'M'); q.addData('SAMPLE CAT TRACKS FAMILY INVITE - NOT REAL'); q.make(); fq.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
+      var sv=fq.querySelector('svg'); if(sv){sv.setAttribute('shape-rendering','crispEdges'); [].forEach.call(sv.querySelectorAll('rect'),function(r){ if(r.getAttribute('fill')==='#000000') r.setAttribute('fill','#0c2340'); });}}
+    // keepsake download (SVG)
+    $('ks-dl').addEventListener('click',function(){
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="600" height="400" fill="#0c2340"/><rect width="600" height="12" fill="#cf4a33"/>'+
+        '<text x="30" y="70" fill="#fff" font-family="Arial" font-size="34" font-weight="bold">CAT TRACKS · 2026-27</text>'+
+        '<text x="30" y="110" fill="#d6e4f2" font-family="Arial" font-size="20">Maya R. · Cataloochee Ski Area · SAMPLE</text>'+
+        '<text x="30" y="200" fill="#fff" font-family="Arial" font-size="44" font-weight="bold">6 days · 24 runs</text>'+
+        '<text x="30" y="260" fill="#fff" font-family="Arial" font-size="30">7 of 18 trails · 4 lessons</text>'+
+        '<text x="30" y="360" fill="#d6e4f2" font-family="Arial" font-size="16">Private concept preview. Not an official Cataloochee app.</text></svg>';
+      var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})); a.download='cat-tracks-season-summary-sample.svg'; document.body.appendChild(a); a.click(); a.remove();
+      var r=$('ks-res'); r.hidden=false; r.innerHTML='<b>Saved (sample):</b> season summary picture downloaded.';
+    });
   })();
 })();

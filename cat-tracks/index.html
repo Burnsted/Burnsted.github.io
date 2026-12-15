@@ -39,6 +39,14 @@
   <a class="passentry" href="#catpass" data-go="catpass">
     <span class="pe-n">Cat Pass</span><span class="pe-d">Pass + stats</span><span class="tag">Sample</span><span class="pe-go">Open ›</span>
   </a>
+  <div class="hrow">
+    <div class="hr-tx"><span class="hr-n">Welcome back <em>Sample</em></span><span class="hr-d">Last visit Sat, Jan 16 · Maya was working on wedge turns</span></div>
+    <a class="hr-b" href="https://www.isalessite.com/cataloochee" target="_blank" rel="noopener">Book next lesson</a>
+  </div>
+  <a class="hrow" href="#nextvisit" data-go="nextvisit">
+    <div class="hr-tx"><span class="hr-n">Next visit · <span class="nv-days">in 39 days</span> <em>Sample</em></span><span class="hr-d">Sat, Jan 23 · 3 skiers · lesson 9:00 AM · day plan</span></div>
+    <span class="hr-c">›</span>
+  </a>
   <div class="ptiles">
     <a class="pt" href="#mountain" data-go="mountain" style="background-image:url(img/aerial.jpg)"><span>The mountain</span></a>
     <a class="pt" href="#park" data-go="park" style="background-image:url(img/night-rail.jpg);background-position:70% 40%"><span>Terrain park</span></a>
@@ -77,6 +85,7 @@
     <div class="row"><b>Beginners Luck</b><span>Conveyor · <i class="dot"></i>Closed</span></div>
   </div>
   <a class="parksrow" href="#park" data-go="park"><span class="pr-t">Terrain parks</span><span class="pr-d">CCTP · Turkey Trot and Richard’s Run</span><span class="pr-c">›</span></a>
+  <a class="parksrow" href="#passport" data-go="passport"><span class="pr-t">Trail passport</span><span class="pr-d" id="pp-row-d">7 of 18 trails stamped · Sample</span><span class="pr-c">›</span></a>
     <div class="btns">
     <a class="btn" href="https://cataloochee.com/the-mountain/trail-map/" target="_blank" rel="noopener">Trail map</a>
   </div>
@@ -216,6 +225,32 @@
   </div>
   <div class="aosum" id="ao-sum"><b>Your pick (mock):</b> Lesson only</div>
   <p class="foot" style="margin-top:6px">Photo Pass is a concept add-on. Parent OK is asked first on the Photos tab. The button below opens Cataloochee’s own booking page.</p>
+  <div class="sec-h" id="packs" style="margin-top:16px;margin-bottom:6px"><div class="eyebrow" style="font-size:15px">Step 3 · Lesson pack (optional)</div><span class="tag">Sample</span></div>
+  <div class="addopt pick" data-sum="pack-sum">
+    <button type="button" class="ao on" data-label="Single lesson"><i class="bx"></i><span><b>Single lesson</b><em>Just this day</em></span></button>
+    <button type="button" class="ao" data-label="4-lesson pack"><i class="bx"></i><span><b>4-lesson pack</b><em>Prepay 4 lesson days, use them this season. Price set by Cataloochee.</em></span></button>
+    <button type="button" class="ao" data-label="8-lesson pack"><i class="bx"></i><span><b>8-lesson pack</b><em>Share days within the family, if Cataloochee allows. Price set by Cataloochee.</em></span></button>
+  </div>
+  <div class="aosum" id="pack-sum"><b>Your pick (mock):</b> Single lesson</div>
+  <div class="offer">
+    <div class="of-t">Come back this season</div>
+    <div class="of-d">Add a second lesson day for less while you book. Price set by Cataloochee.</div>
+    <button type="button" class="btn" data-toggle="Second day added (sample) · tap to undo">Add a second day</button>
+  </div>
+  <div class="sec-h" style="margin-top:16px;margin-bottom:6px"><div class="eyebrow" style="font-size:15px">Step 4 · Invite your group</div><span class="tag">Sample</span></div>
+  <div class="inv">
+    <div class="row"><b>Share booking</b><span>Friends join the same day</span></div>
+    <div class="row"><b>Maya R. waiver</b><span>On file · signed Jan 16</span></div>
+    <div class="row" style="border-bottom:0"><b>Leo P. waiver</b><span>Needed · sign in the app</span></div>
+    <button type="button" class="btn sec" data-toggle="Invite link ready (sample) · nothing was sent">Share the booking</button>
+  </div>
+  <div class="sec-h" style="margin-top:16px;margin-bottom:6px"><div class="eyebrow" style="font-size:15px">Makeup token</div><span class="tag">Sample</span></div>
+  <div class="inv">
+    <div class="row"><b>1 makeup token</b><span>Missed Jan 9 · weather</span></div>
+    <div class="row" style="border-bottom:0"><b>Use by</b><span>Closing day</span></div>
+    <button type="button" class="btn sec" data-toggle="Token used (sample) · pick a new day">Use token to rebook</button>
+  </div>
+  <p class="foot" style="margin-top:6px">Makeup tokens only if Cataloochee allows makeups. Waivers and invites are concept mocks.</p>
   <div class="btns" style="grid-template-columns:1fr"><a class="btn amber" href="https://www.isalessite.com/cataloochee" target="_blank" rel="noopener">Book a lesson</a></div>
 
   <div class="sec-h" id="goal" style="margin-top:26px"><div class="h2"><span class="num">2</span>Pick a goal</div><span class="tag">Sample</span></div>
@@ -272,6 +307,24 @@
     <div class="cl-r" style="border-bottom:0"><i class="bx"></i>Stop on command</div>
   </div>
   <div class="tip"><div class="tip-k">Practice tip for your next ski day</div><div class="tip-v">On the easy slope, make five wedge turns, then stop in a wedge. Pick a lamp post as your finish line.</div></div>
+  <div class="sec-h" id="practice" style="margin:16px 20px 6px"><div class="eyebrow" style="font-size:15px">Practice between visits</div><span class="tag">Sample</span></div>
+  <div class="prac">
+    <div class="pr-s"><div class="pr-n">Wedge turns</div>
+      <div class="pr-l"><b>Tip</b> Press on the big toe of the outside foot to turn.</div>
+      <div class="pr-l"><b>Common mistake</b> Leaning back with hands down.</div>
+      <div class="pr-l"><b>Drill</b> At home: wedge stance, “steer” a broom handle side to side.</div>
+      <div class="seg three st"><button type="button" class="on">Working on it</button><button type="button">Did it</button><button type="button">Every time</button></div></div>
+    <div class="pr-s"><div class="pr-n">Ride the chairlift</div>
+      <div class="pr-l"><b>Tip</b> Look back for the chair, then sit all the way back.</div>
+      <div class="pr-l"><b>Common mistake</b> Standing up before the unload ramp.</div>
+      <div class="pr-l"><b>Drill</b> Practice “tips up, look ahead” sitting on a chair at home.</div>
+      <div class="seg three st"><button type="button" class="on">Working on it</button><button type="button">Did it</button><button type="button">Every time</button></div></div>
+    <div class="pr-s" style="border-bottom:0"><div class="pr-n">Stop on command</div>
+      <div class="pr-l"><b>Tip</b> Push heels out into a big wedge, eyes up.</div>
+      <div class="pr-l"><b>Common mistake</b> Looking down at the skis.</div>
+      <div class="pr-l"><b>Drill</b> Red light, green light game on the easy slope.</div>
+      <div class="seg three st"><button type="button" class="on">Working on it</button><button type="button">Did it</button><button type="button">Every time</button></div></div>
+  </div>
 
   <div class="sec-h" id="badges" style="margin-top:26px"><div class="h2"><span class="num">8</span>Skill levels + badges</div></div>
   <div class="rows" style="margin-top:-2px">
@@ -313,7 +366,24 @@
   <div class="sec-h" id="card" style="margin-top:26px"><div class="h2"><span class="num">11</span>Instructor recap</div><span class="tag">Sample</span></div>
   <div id="card-slot"></div>
   <p class="foot" style="margin-top:8px">Sample names and numbers. The QR code points to cataloochee.com as a placeholder.</p>
-  <div class="btns" style="grid-template-columns:1fr"><a class="btn amber" href="https://www.isalessite.com/cataloochee" target="_blank" rel="noopener">Book your next lesson</a></div>
+  <div class="rb" id="recap-rebook">
+    <div class="rb-h">Rebook in one tap</div>
+    <div class="row"><b>Lesson</b><span>Private · 1.5 hours</span></div>
+    <div class="row"><b>Coach</b><span>Coach Cameron</span></div>
+    <div class="row"><b>Session</b><span>Sat · 9:00 AM</span></div>
+    <div class="row" style="border-bottom:0"><b>Lesson pack</b><span>3 of 4 days left · Sample</span></div>
+    <a class="btn amber" href="https://www.isalessite.com/cataloochee" target="_blank" rel="noopener">Rebook with Coach Cameron</a>
+  </div>
+  <p class="foot" style="margin-top:6px">Same lesson and coach filled in (sample). The button opens Cataloochee’s booking page.</p>
+
+  <div class="sec-h" id="review" style="margin-top:20px"><div class="eyebrow" style="font-size:15px">Coach video review</div><span class="tag">Sample</span></div>
+  <div class="vr">
+    <div class="hl" style="background-image:url(img/clip-groomer.jpg);margin:0"><span class="tag">Sample</span><span class="play"></span><div class="hl-c"><b>Maya · wedge turns</b><span>0:42 · coach notes</span></div></div>
+    <div class="vr-r"><b>0:08</b><span><em>Good</em> Wide, even wedge.</span></div>
+    <div class="vr-r"><b>0:21</b><span><em>Fix</em> Look ahead, not at the skis.</span></div>
+    <div class="vr-r" style="border-bottom:0"><b>0:34</b><span><em>Try next</em> Link two turns before stopping.</span></div>
+  </div>
+  <p class="foot" style="margin-top:6px">Coach marks moments in the clip. Only with parent OK. Price set by Cataloochee. Stand-in frame is a Cataloochee scenery photo.</p>
 
   <p class="foot" style="margin-top:14px">Cat Tracks is a private concept preview made for Cataloochee Ski Area. Not an official Cataloochee app.</p>
 </section>
@@ -435,6 +505,15 @@
     <div class="clip"><div class="ph" style="background-image:url(img/clip-skis.jpg)"><span class="tag">Sample</span><span class="play"></span></div><div class="tx"><div class="n">Critique notes</div><div class="s">What went well · what to fix next</div></div></div>
   </div>
   <p class="foot" style="margin-top:8px">Stand-in frames are Cataloochee scenery photos, not real lesson footage.</p>
+  <div class="btns" style="grid-template-columns:1fr"><button type="button" class="btn" id="share-open">Share with family</button></div>
+  <div class="sheet" id="share-sheet" hidden>
+    <div class="sh-h">Send to Grandma?</div>
+    <div class="sh-p"><div class="sh-ph" style="background-image:url(img/clip-lift.jpg)"></div><div><b>Maya · Ski</b><span>3 clips · private family gallery</span></div></div>
+    <div class="row"><b>To</b><span>Grandma (Sample)</span></div>
+    <div class="row" style="border-bottom:0"><b>Parent OK</b><span>Yes · on file</span></div>
+    <div class="cbtns"><button type="button" class="btn amber" id="share-confirm">Confirm</button><button type="button" class="btn sec" id="share-cancel">Cancel</button></div>
+  </div>
+  <div class="aosum" id="share-res" hidden></div>
   </div>
   </div>
 
@@ -445,13 +524,90 @@
   </div>
   <div class="pend"><b>Summary pending.</b> Coach Cameron is still writing the recap for this lesson. Photos, video and the recap show up here when they are ready.</div>
 
-  <div class="sec-h" style="margin-top:26px"><div class="h2"><span class="num">5</span>More ideas</div><span class="tag">Sample</span></div>
-  <div class="rows">
-    <div class="row"><b>Critique video</b><span>Slow-mo + what to fix</span></div>
-    <div class="row"><b>Family pack</b><span>Each kid + group</span></div>
-    <div class="row"><b>Progress reel</b><span>Lesson 1 → 2 → 3</span></div>
+  <div class="sec-h" id="packages" style="margin-top:26px"><div class="h2"><span class="num">5</span>Packages</div><span class="tag">Sample</span></div>
+  <div class="addopt pick" data-sum="pkg-sum">
+    <button type="button" class="ao" data-label="Photos"><i class="bx"></i><span><b>Photos</b><em>Stills from the lesson. Price set by Cataloochee.</em></span></button>
+    <button type="button" class="ao" data-label="Highlight clip"><i class="bx"></i><span><b>Highlight clip</b><em>Short video of the lesson. Price set by Cataloochee.</em></span></button>
+    <button type="button" class="ao on" data-label="Photos + clip"><i class="bx"></i><span><b>Photos + clip</b><em>Both, with the recap. Price set by Cataloochee.</em></span></button>
   </div>
-  <p class="foot" style="margin-top:6px">Package prices are not set yet. Parent permission is required before any clip is shared.</p>
+  <div class="aosum" id="pkg-sum"><b>Your pick (mock):</b> Photos + clip</div>
+  <p class="foot" style="margin-top:6px">Parent OK is required before any photo or clip is taken or shared.</p>
+
+  <div class="sec-h" id="famqr" style="margin-top:26px"><div class="h2"><span class="num">6</span>Add family</div><span class="tag">Sample</span></div>
+  <div class="fam">
+    <div class="fam-qr"><div class="qr" id="famqr-code"></div><div class="qrcap">Sample code</div></div>
+    <div class="fam-tx">The other parent or a grandparent scans this to follow the lesson timeline and gallery. You choose who joins.</div>
+  </div>
+  <div class="rows" style="margin-top:8px">
+    <div class="row"><b>Mom</b><span>Owner · parent OK</span></div>
+    <div class="row"><b>Dad</b><span>Following</span></div>
+    <div class="row"><b>Grandma</b><span>Invited</span></div>
+  </div>
+  <p class="foot">Cat Tracks is a private concept preview made for Cataloochee Ski Area. Not an official Cataloochee app.</p>
+</section>
+
+<section class="screen" id="passport" data-screen="passport">
+  <div class="hero vs-hd" style="background-image:url(img/aerial.jpg);background-position:center 50%">
+    <div class="top"><div class="wm"><img src="img/paw.png" alt="">CAT TRACKS</div><a class="back" href="#mountain" data-go="mountain">‹ Mountain</a></div>
+    <div class="t"><div class="eyebrow" style="color:#e9efe3">Cataloochee · all 18 slopes</div><div class="disp" style="font-size:40px;line-height:1">Trail passport</div></div>
+  </div>
+  <div class="sec-h" style="margin-top:12px"><div class="h2"><span class="num">1</span>Your passport</div><span class="tag">Sample</span></div>
+  <div class="chal" style="margin-top:0"><div class="ch-t" id="pp-count">7 of 18 trails</div><div class="ch-s"><span>Next stamp badge at 10</span><span>All 18 = full passport</span></div><div class="bar2"><i id="pp-bar" style="width:39%"></i></div></div>
+  <p class="foot" style="margin-top:6px">Tap a trail to stamp it (sample). Later, Cataloochee’s new lift gates could stamp lifts automatically.</p>
+  <div class="ppl" id="ppl"><div class="pp-g"><span class="mk g"></span>Beginner</div><button type="button" class="pp on"><span class="pp-n">Beginner’s Luck<small>Beginner area</small></span><span class="pp-s"><i></i><b>Stamped</b></span></button><button type="button" class="pp"><span class="pp-n">Wolf Creek Hollow<small>Beginner area</small></span><span class="pp-s"><i></i><b>Tap to stamp</b></span></button><button type="button" class="pp on"><span class="pp-n">Over Easy<small>400 ft</small></span><span class="pp-s"><i></i><b>Stamped</b></span></button><button type="button" class="pp"><span class="pp-n">Upper Over Easy<small>400 ft</small></span><span class="pp-s"><i></i><b>Tap to stamp</b></span></button><button type="button" class="pp on"><span class="pp-n">Rabbit Hill<small>600 ft</small></span><span class="pp-s"><i></i><b>Stamped</b></span></button><button type="button" class="pp on"><span class="pp-n">Easy Way<small>600 ft</small></span><span class="pp-s"><i></i><b>Stamped</b></span></button><button type="button" class="pp on"><span class="pp-n">Turkey Trot<small>1,200 ft</small></span><span class="pp-s"><i></i><b>Stamped</b></span></button><button type="button" class="pp"><span class="pp-n">Upper Turkey Trot<small>400 ft</small></span><span class="pp-s"><i></i><b>Tap to stamp</b></span></button><div class="pp-g"><span class="mk b"></span>Intermediate</div><button type="button" class="pp on"><span class="pp-n">Lower Omigosh<small>1,800 ft</small></span><span class="pp-s"><i></i><b>Stamped</b></span></button><button type="button" class="pp on"><span class="pp-n">Rock Island Run<small>1,200 ft</small></span><span class="pp-s"><i></i><b>Stamped</b></span></button><button type="button" class="pp"><span class="pp-n">Upper Snowbird<small>1,600 ft</small></span><span class="pp-s"><i></i><b>Tap to stamp</b></span></button><button type="button" class="pp"><span class="pp-n">Lower Snowbird<small>1,900 ft</small></span><span class="pp-s"><i></i><b>Tap to stamp</b></span></button><button type="button" class="pp"><span class="pp-n">Short ’n Sweet<small>550 ft</small></span><span class="pp-s"><i></i><b>Tap to stamp</b></span></button><button type="button" class="pp"><span class="pp-n">Richard’s Run<small>550 ft</small></span><span class="pp-s"><i></i><b>Tap to stamp</b></span></button><button type="button" class="pp"><span class="pp-n">Wild Cat Glade<small>550 ft</small></span><span class="pp-s"><i></i><b>Tap to stamp</b></span></button><div class="pp-g"><span class="mk k"></span>Expert</div><button type="button" class="pp"><span class="pp-n">Upper Omigosh<small>1,000 ft</small></span><span class="pp-s"><i></i><b>Tap to stamp</b></span></button><button type="button" class="pp"><span class="pp-n">Alley Cat<small>900 ft</small></span><span class="pp-s"><i></i><b>Tap to stamp</b></span></button><button type="button" class="pp"><span class="pp-n">Cat Cage Terrain Park<small>Freestyle</small></span><span class="pp-s"><i></i><b>Tap to stamp</b></span></button></div>
+  <p class="foot" style="margin-top:8px">Trail names, lengths and the 18-slope count: cataloochee.com Mountain Stats page (17 named slopes plus Cat Cage Terrain Park). Stamps are sample data.</p>
+  <p class="foot">Cat Tracks is a private concept preview made for Cataloochee Ski Area. Not an official Cataloochee app.</p>
+</section>
+
+<section class="screen" id="nextvisit" data-screen="nextvisit">
+  <div class="hero vs-hd" style="background-image:url(img/tile-lift.jpg);background-position:center 40%">
+    <div class="top"><div class="wm"><img src="img/paw.png" alt="">CAT TRACKS</div><a class="back" href="#home" data-go="home">‹ Home</a></div>
+    <div class="t"><div class="eyebrow" style="color:#e9efe3">Your booked ski day</div><div class="disp" style="font-size:40px;line-height:1">Next visit</div></div>
+  </div>
+  <div class="nv-cd"><div class="nv-big nv-days2">39</div><div><b>days to go</b><span>Sat, Jan 23, 2027 · Sample</span></div></div>
+  <div class="sec-h" style="margin-top:18px"><div class="h2"><span class="num">1</span>Who’s going</div><span class="tag">Sample</span></div>
+  <div class="rows">
+    <div class="row"><b>Maya R.</b><span>Ski · private lesson</span></div>
+    <div class="row"><b>Leo P.</b><span>Ride · rentals</span></div>
+    <div class="row"><b>Mom</b><span>Ski · own gear</span></div>
+  </div>
+  <div class="sec-h" style="margin-top:22px"><div class="h2"><span class="num">2</span>Day plan</div><span class="tag">Sample</span></div>
+  <div class="logl">
+    <div class="lg"><div class="lg-d"><b>Fri 7 PM</b><span>Evening before</span></div><div class="lg-n">Pick up rentals after 7:00 PM (Cataloochee early pickup).</div></div>
+    <div class="lg"><div class="lg-d"><b>9:00 AM</b><span>Lesson</span></div><div class="lg-n">Private lesson with Coach Cameron. Check in 15 minutes early.</div></div>
+    <div class="lg"><div class="lg-d"><b>Midday</b><span>Lunch</span></div><div class="lg-n">Lunch at the lodge. Mid-lesson photos in the gallery.</div></div>
+    <div class="lg"><div class="lg-d"><b>Evening</b><span>Night skiing</span></div><div class="lg-n">All slopes are lit for night use.</div></div>
+  </div>
+  <div class="btns"><a class="btn" href="#rentals" data-go="rentals">Rentals</a><a class="btn" href="#photos" data-go="photos">Photo Pass</a></div>
+  <p class="foot">Rental pickup and night lighting are from cataloochee.com. Names, date and plan times are samples.</p>
+  <p class="foot">Cat Tracks is a private concept preview made for Cataloochee Ski Area. Not an official Cataloochee app.</p>
+</section>
+
+<section class="screen" id="keepsake" data-screen="keepsake">
+  <div class="hero vs-hd" style="background-image:url(img/hero-sunrise.jpg);background-position:center 50%">
+    <div class="top"><div class="wm"><img src="img/paw.png" alt="">CAT TRACKS</div><a class="back" href="#catpass" data-go="catpass">‹ Cat Pass</a></div>
+    <div class="t"><div class="eyebrow" style="color:#e9efe3">Cat Pass</div><div class="disp" style="font-size:40px;line-height:1">Keepsakes</div></div>
+  </div>
+  <div class="sec-h" style="margin-top:12px"><div class="h2"><span class="num">1</span>Season summary</div><span class="tag">Sample</span></div>
+  <div class="ksum">
+    <div class="ks-h"><span>Maya R. · 2026–27</span><span>Cataloochee</span></div>
+    <div class="ks-g"><div><b>6</b><span>Ski days</span></div><div><b>24</b><span>Runs</span></div><div><b>7/18</b><span>Trails</span></div><div><b>4</b><span>Lessons</span></div></div>
+    <div class="ks-b"><img src="badges/level-2-easy-way.png" alt=""><img src="badges/event-first-chairlift.png" alt=""><img src="badges/event-night-ski.png" alt=""><img src="badges/visit-night-owl.png" alt=""></div>
+  </div>
+  <div class="btns" style="grid-template-columns:1fr"><button type="button" class="btn amber" id="ks-dl">Download season summary</button></div>
+  <div class="aosum" id="ks-res" hidden></div>
+  <div class="sec-h" style="margin-top:24px"><div class="h2"><span class="num">2</span>Badge card</div><span class="tag">Sample</span></div>
+  <div class="kc-l">Front</div>
+  <div class="kc kc-f"><img src="badges/level-2-easy-way.png" alt=""><div class="kc-n">Easy Way</div><div class="kc-s">Level 2 · earned Sat, Jan 16, 2027</div></div>
+  <div class="kc-l">Back</div>
+  <div class="kc kc-b">
+    <div class="row"><b>Rider</b><span>Maya R. · Ski</span></div>
+    <div class="row"><b>Coach</b><span>Coach Cameron</span></div>
+    <div class="row"><b>Trail</b><span>Easy Way</span></div>
+    <div class="row" style="border-bottom:0"><b>Skills</b><span>Wedge turns · first chairlift</span></div>
+    <div class="kc-ft">Cataloochee Ski Area · Maggie Valley, NC</div>
+  </div>
+  <p class="foot">A printable front and back. Badge art is the Cat Tracks run-named set. Names and dates are samples.</p>
   <p class="foot">Cat Tracks is a private concept preview made for Cataloochee Ski Area. Not an official Cataloochee app.</p>
 </section>
 
@@ -522,6 +678,51 @@
   </div>
   <p class="foot" style="margin-top:6px">Sample numbers. Vertical = 24 sample runs × Cataloochee’s 740 ft vertical.</p>
 
+  <div class="sec-h"><div class="eyebrow">Season milestones</div><span class="tag">Sample</span></div>
+  <div class="ms">
+    <div class="ms-r"><div class="ms-t"><b>Days on snow</b><span>6 of 10 · next tier</span></div><div class="bar2"><i style="width:60%"></i></div></div>
+    <div class="ms-r"><div class="ms-t"><b>Runs</b><span>24 of 25 · next tier</span></div><div class="bar2"><i style="width:96%"></i></div></div>
+    <div class="ms-r"><div class="ms-t"><b>Lessons taken</b><span>4 of 5 · next tier</span></div><div class="bar2"><i style="width:80%"></i></div></div>
+    <div class="ms-r"><div class="ms-t"><b>Family visits</b><span>3 of 5 · next tier</span></div><div class="bar2"><i style="width:60%"></i></div></div>
+  </div>
+  <p class="foot" style="margin-top:6px">Tiers at 1, 5, 10, 25 and 50.</p>
+
+  <div class="sec-h"><div class="eyebrow">Event badges</div><span class="tag">Sample</span></div>
+  <div class="bonus evb">
+    <div><img src="badges/event-first-chairlift.png" alt=""><div><div class="n">First Chairlift</div><div class="d">Earned Jan 16</div></div></div>
+    <div><img src="badges/event-night-ski.png" alt=""><div><div class="n">Night Ski</div><div class="d">Earned Jan 9</div></div></div>
+    <div class="lock"><img src="badges/event-powder-day.png" alt=""><div><div class="n">Powder Day</div><div class="d">Not yet · ski a fresh-snow day</div></div></div>
+    <div class="lock"><img src="badges/event-closing-day.png" alt=""><div><div class="n">Closing Day</div><div class="d">Not yet · ski the last day</div></div></div>
+  </div>
+
+  <div class="sec-h"><div class="eyebrow">Night + weekday visits</div><span class="tag">Sample</span></div>
+  <div class="bonus evb">
+    <div><img src="badges/visit-night-owl.png" alt=""><div><div class="n">Night Owl</div><div class="d">2 night sessions · slopes lit until 10 PM</div></div></div>
+    <div class="lock"><img src="badges/visit-weekday.png" alt=""><div><div class="n">Weekday Warrior</div><div class="d">Not yet · visit on a weekday</div></div></div>
+  </div>
+  <p class="foot" style="margin-top:6px">Night hours: Cataloochee lights all slopes; open 9 AM–10 PM Dec 18 to Mar 6 (Visit screen).</p>
+
+  <div class="sec-h"><div class="eyebrow">This week’s challenge</div><span class="tag">Sample</span></div>
+  <div class="chal wk">
+    <div class="ch-t">Ride Easy Way top to bottom 3 times</div>
+    <div class="ch-s"><span>1 of 3 done</span><span>4 days left</span></div>
+    <div class="bar2"><i style="width:33%"></i></div>
+    <div class="ch-r">Reward: weekly badge on your Cat Pass</div>
+  </div>
+
+  <div class="sec-h"><div class="eyebrow">Season challenges</div><span class="tag">Sample</span></div>
+  <div class="chal">
+    <div class="ch-t">Ski 10 days this season</div>
+    <div class="ch-s"><span>6 of 10 days</span><span>Ends closing day</span></div>
+    <div class="bar2"><i style="width:60%"></i></div>
+  </div>
+  <div class="chal">
+    <div class="ch-t">Ride every green trail</div>
+    <div class="ch-s"><span>5 of 8 green trails</span><span>Trail passport</span></div>
+    <div class="bar2"><i style="width:62%"></i></div>
+  </div>
+  <p class="foot" style="margin-top:6px">Any rewards (lesson or rental perks) would be Cataloochee’s call.</p>
+
   <div class="sec-h"><div class="eyebrow">Runs by trail</div><span class="tag">Sample</span></div>
   <div class="rows runs">
     <div class="run"><div class="rn"><span class="mk g"></span>Beginner’s Luck<b>6 runs</b></div><div class="rbar"><i style="width:86%"></i></div></div>
@@ -530,6 +731,17 @@
     <div class="run"><div class="rn"><span class="mk b"></span>Rock Island Run<b>4 runs</b></div><div class="rbar"><i style="width:57%"></i></div></div>
     <div class="run"><div class="rn"><span class="mk b"></span>Lower Omigosh<b>2 runs</b></div><div class="rbar"><i style="width:29%"></i></div></div>
   </div>
+
+  <a class="parksrow" href="#passport" data-go="passport" style="margin-top:4px"><span class="pr-t">Trail passport</span><span class="pr-d" id="pp-row-d2">7 of 18 trails stamped · Sample</span><span class="pr-c">›</span></a>
+
+  <div class="sec-h"><div class="eyebrow">Ski-day log</div><span class="tag">Sample</span></div>
+  <div class="logl">
+    <div class="lg"><div class="lg-d"><b>Sat, Jan 16</b><span>9 runs · lesson</span></div><div class="lg-n">First chairlift. Coach Cameron: calm wedge stops.</div></div>
+    <div class="lg"><div class="lg-d"><b>Sat, Jan 9</b><span>7 runs · night</span></div><div class="lg-n">Night skiing on Easy Way under the lights.</div></div>
+    <div class="lg"><div class="lg-d"><b>Sun, Jan 3</b><span>8 runs</span></div><div class="lg-n">Beginner’s Luck all morning, then Turkey Trot.</div></div>
+  </div>
+
+  <a class="parksrow" href="#keepsake" data-go="keepsake"><span class="pr-t">Keepsakes</span><span class="pr-d">Season summary download + badge card</span><span class="pr-c">›</span></a>
 
   <div class="sec-h"><div class="eyebrow">Lift lines &amp; alerts</div><span class="tag">Sample</span></div>
   <div class="rows">

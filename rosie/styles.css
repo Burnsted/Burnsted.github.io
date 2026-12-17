@@ -323,8 +323,28 @@ h2 {
   color: var(--ink-soft);
 }
 
-.footer-note {
+.safety-note {
   margin: 28px 0 0;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+}
+
+.safety-note p {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: none;
+}
+
+.safety-note p:last-child {
+  margin-bottom: 0;
+}
+
+.footer-note {
+  margin: 18px 0 0;
   font-size: 0.95rem;
   color: var(--ink-soft);
   text-align: center;

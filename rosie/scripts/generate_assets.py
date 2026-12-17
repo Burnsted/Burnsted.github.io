@@ -22,8 +22,8 @@ RATE = "-18%"
 SECTIONS = {
     "intro": (
         "Welcome. This page is about Rosie — a companion you talk to out loud. "
-        "You can pause anytime and come back later. "
-        "Use the buttons above to play, pause, go back fifteen seconds, or start over. "
+        "You can stop anytime and come back later. "
+        "Use the buttons above to play, stop, go back fifteen seconds, or start over. "
         "Or tap Listen on any section to hear just that part. "
         "This page explains what Rosie is, who helps behind her, how your privacy is handled, "
         "what you need, and how to begin."
@@ -50,23 +50,23 @@ SECTIONS = {
         "Keepsake helps with life stories, family, photos, and letters."
     ),
     "privacy": (
-        "Your privacy. Rosie never asks for passwords, PINs, or full account numbers. "
+        "Your privacy. Rosie never asks for passwords, PINs, codes, or full account, card, "
+        "Social Security, or Medicare numbers. "
         "She never moves money. "
         "And she always reads back what she plans to do, then waits for your yes, "
         "before sending or scheduling anything."
     ),
     "need": (
-        "What you need. You need a paid plan that includes Grok Bot. "
-        "The Premium plan is thirty dollars a month and includes Grok Bot. Higher plans include it too. "
-        "You also need the Grok Bot app. It runs on iPhone, iPad, Android phones, Mac, Windows, "
+        "What you need. Rosie runs in the Grok Bot app and uses the owner’s Grok Bot plan. "
+        "You need the Grok Bot app. It runs on iPhone, iPad, Android phones, Mac, Windows, "
         "and Linux computers. "
         "On a phone or tablet, get it from the App Store or Google Play. "
         "On a computer, download it from x dot A I slash bot."
     ),
     "start": (
-        "Getting started. One. Choose the Premium plan — or another plan that includes Grok Bot. "
+        "Getting started. One. Make sure you have a Grok Bot plan that can run Rosie. "
         "Two. Download the Grok Bot app and sign in. "
-        "Three. Open the Rosie link your friend shares. Use the button below when it is ready. "
+        "Three. Open the Rosie link. Use the button below when you are ready. "
         "Four. Add Rosie as a new bot. "
         "Five. Tap the voice button and say hello. "
         "Six. Rosie asks a few easy questions, one at a time, to get to know you. "
